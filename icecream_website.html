@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Scoops & Smiles</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Nunito', sans-serif; background: #FFF8F0; color: #3B1A08; overflow-x: hidden; }
+
+  nav {
+    background: #fff;
+    padding: 16px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #FFD6A5;
+    position: sticky; top: 0; z-index: 10;
+  }
+  .logo { font-family: 'Pacifico', cursive; font-size: 26px; color: #E05C2A; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { text-decoration: none; color: #3B1A08; font-weight: 600; font-size: 15px; transition: color 0.2s; }
+  .nav-links a:hover { color: #E05C2A; }
+
+  .hero {
+    background: linear-gradient(135deg, #FFE8CC 0%, #FFDDB8 100%);
+    padding: 80px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero h1 { font-family: 'Pacifico', cursive; font-size: 56px; color: #E05C2A; line-height: 1.2; }
+  .hero p { font-size: 20px; color: #7A3B14; margin: 16px auto 32px; max-width: 500px; }
+  .btn {
+    display: inline-block;
+    background: #E05C2A;
+    color: #fff;
+    padding: 14px 36px;
+    border-radius: 50px;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.1s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn:hover { background: #C0441A; transform: scale(1.03); }
+
+  .scoops-row {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 50px;
+    flex-wrap: wrap;
+  }
+  .scoop-emoji { font-size: 70px; animation: float 3s ease-in-out infinite; }
+  .scoop-emoji:nth-child(2) { animation-delay: 0.5s; }
+  .scoop-emoji:nth-child(3) { animation-delay: 1s; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  section { padding: 72px 40px; }
+  .section-title { font-family: 'Pacifico', cursive; font-size: 34px; color: #E05C2A; text-align: center; margin-bottom: 8px; }
+  .section-sub { text-align: center; color: #7A3B14; font-size: 16px; margin-bottom: 48px; }
+
+  .flavors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 24px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .flavor-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 28px 20px;
+    text-align: center;
+    border: 2px solid #FFD6A5;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+  .flavor-card:hover { transform: translateY(-6px); box-shadow: 0 12px 28px rgba(224,92,42,0.12); }
+  .flavor-icon { font-size: 48px; margin-bottom: 12px; }
+  .flavor-card h3 { font-size: 17px; font-weight: 700; color: #3B1A08; margin-bottom: 6px; }
+  .flavor-card p { font-size: 13px; color: #7A3B14; }
+  .badge {
+    display: inline-block;
+    background: #FFE8CC;
+    color: #C0441A;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 50px;
+    margin-top: 10px;
+  }
+
+  .why-section { background: #FFF0E0; }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .why-card { background: #fff; border-radius: 16px; padding: 28px 20px; text-align: center; border: 1.5px solid #FFD6A5; }
+  .why-card .why-icon { font-size: 38px; margin-bottom: 14px; }
+  .why-card h3 { font-size: 16px; font-weight: 700; color: #3B1A08; margin-bottom: 8px; }
+  .why-card p { font-size: 14px; color: #7A3B14; line-height: 1.6; }
+
+  .cta-section {
+    background: #E05C2A;
+    text-align: center;
+    padding: 72px 40px;
+  }
+  .cta-section h2 { font-family: 'Pacifico', cursive; font-size: 36px; color: #fff; margin-bottom: 12px; }
+  .cta-section p { color: #FFD6A5; font-size: 17px; margin-bottom: 32px; }
+  .btn-white {
+    background: #fff;
+    color: #E05C2A;
+    padding: 14px 36px;
+    border-radius: 50px;
+    font-size: 17px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn-white:hover { background: #FFE8CC; transform: scale(1.03); }
+
+  footer {
+    background: #3B1A08;
+    color: #FFD6A5;
+    text-align: center;
+    padding: 28px 40px;
+    font-size: 14px;
+  }
+  footer span { color: #E05C2A; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">🍦 Scoops & Smiles</div>
+  <ul class="nav-links">
+    <li><a href="#flavors">Flavors</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#order">Order</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <h1>Life is Short,<br/>Eat More Ice Cream</h1>
+  <p>Handcrafted scoops made fresh daily with real ingredients and a whole lot of love.</p>
+  <a href="#flavors" class="btn">See Our Flavors</a>
+  <div class="scoops-row">
+    <div class="scoop-emoji">🍦</div>
+    <div class="scoop-emoji">🍧</div>
+    <div class="scoop-emoji">🍨</div>
+  </div>
+</div>
+
+<section id="flavors">
+  <h2 class="section-title">Today's Flavors</h2>
+  <p class="section-sub">Over 20 flavors rotating weekly — something for everyone!</p>
+  <div class="flavors-grid">
+    <div class="flavor-card">
+      <div class="flavor-icon">🍓</div>
+      <h3>Strawberry Bliss</h3>
+      <p>Fresh strawberries, pure cream</p>
+      <span class="badge">Best Seller</span>
+    </div>
+    <div class="flavor-card">
+      <div class="flavor-icon">🍫</div>
+      <h3>Dark Chocolate</h3>
+      <p>Rich Belgian cocoa goodness</p>
+    </div>
+    <div class="flavor-card">
+      <div class="flavor-icon">🥭</div>
+      <h3>Mango Sorbet</h3>
+      <p>Tropical & dairy-free delight</p>
+      <span class="badge">Vegan</span>
+    </div>
+    <div class="flavor-card">
+      <div class="flavor-icon">🍵</div>
+      <h3>Matcha Dream</h3>
+      <p>Japanese matcha, lightly sweet</p>
+      <span class="badge">New!</span>
+    </div>
+    <div class="flavor-card">
+      <div class="flavor-icon">🫐</div>
+      <h3>Blueberry Cheesecake</h3>
+      <p>Creamy, tangy, unforgettable</p>
+    </div>
+    <div class="flavor-card">
+      <div class="flavor-icon">🥜</div>
+      <h3>Salted Caramel Nut</h3>
+      <p>Sweet, salty & crunchy</p>
+      <span class="badge">Fan Fave</span>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="why-section">
+  <h2 class="section-title">Why Scoops & Smiles?</h2>
+  <p class="section-sub">We're not just ice cream — we're happiness in a cone.</p>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🌿</div>
+      <h3>All Natural</h3>
+      <p>No artificial colors or flavors. Real fruit, real dairy, real taste.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">👩‍🍳</div>
+      <h3>Made Fresh Daily</h3>
+      <p>Every batch is made in-house every morning. Always fresh.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🌍</div>
+      <h3>Local Sourcing</h3>
+      <p>We partner with local farms for the freshest ingredients.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">😊</div>
+      <h3>Family Owned</h3>
+      <p>A small family business serving smiles since 2005.</p>
+    </div>
+  </div>
+</section>
+
+<section id="order" class="cta-section">
+  <h2>Ready for a Scoop?</h2>
+  <p>Visit us or order online — delivery available within 5km!</p>
+  <button class="btn-white" onclick="alert('Order system coming soon! 🍦')">Order Now</button>
+</section>
+
+<footer>
+  <p>Made with <span>❤️</span> and ice cream · © 2026 Scoops & Smiles</p>
+  <p style="margin-top:8px;">123 Sweet Street · Open daily 11am – 10pm</p>
+</footer>
+
+</body>
+</html>
